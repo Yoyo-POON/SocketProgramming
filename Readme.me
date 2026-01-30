@@ -1,0 +1,42 @@
+Development Environment: Pycharm
+Programming Language: Python
+
+File: MessageBoardClient.py
+
+Working OS: Window
+
+1. To open the file: 
+   - run in pycharm (as the file is .py) [more recommended, as you will be able to see the messages after the command "QUIT" before the program shut down] or py launcher(by simply double click if you have this software) 
+   - Please remember to run the server program before running the client program
+
+2. Run the file: (followed the instruction in the assignment and instructions can also view when running the file.)
+   1) Entering the IP address and the port number, 
+      - if connection can establish "Connected to the server" will shown
+      - otherwise, the program will shut down, please run again with a correct IP address and port number
+
+   2) Enter one of the command [POST, GET, DELETE, QUIT] (as stated in the assignment reqirement), lowercase and uppercase are both supported 
+      - the program will continue asking to type in command after each command is finished
+      - wrong command will receive the message, "ERROR - Command not understood" from the server
+   
+   3) Command: (followed the instruction in the assignment and instructions can also view when running the file.)
+      a. POST:
+         - Input some sentence to post (sending sentence to server) or "#" to finish posting message
+         - If the command is run successfully, then server will output "OK"
+      b. GET:
+         - The server will send prints the string "Happy socket programming" and send it previously received messages and the associated message IDs (by the server) and their received times.
+         - server will send "#" to indicate has sent out all previously received messages
+      c. DELETE:
+         - remove previously received messages in the server by typing its corresponding messageID, which message ID can get from 'GET' command.
+         - type "#" to finish sending messageID to finish the delete operation
+         - if "OK" is received, it indicates that the deletion is successful
+         - If "ERROR - Wrong ID" is received, it indicates that the deletion is unsuccessful as sending any wrong ID.
+      d. QUIT:
+         - Notify the server to close the current session
+         - After receiving "OK" from the server, the socket will be closed and "Closed connection." will be shown.
+         - The progarm will end the running and shut down
+
+   4) Other:
+      - BUFFER_SIZE variable can be changed if appropriate, default is same as the MessageBoardServer
+      - If you would like to add cool down time (delaying) for sending message, please uncommon the indicated line (in the first few lines and in the send_message function) 
+         You may adjust the value to control the rate  [SENDING_COOLDOWN]
+
